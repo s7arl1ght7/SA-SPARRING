@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sparring — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    :root {
+      --gold: #f4b400;
+      --gold-dark: #d49a00;
+      --black: #0a0a0a;
+      --surface: #141414;
+      --surface2: #1e1e1e;
+      --border: #272727;
+      --text: #f0f0f0;
+      --muted: #666;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ══ CUSTOM CURSOR ══ */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform .15s ease;
+      mix-blend-mode: difference;
+    }
+
+    /* ══ SIDEBAR ══ */
+    .sidebar {
+      position: fixed;
+      top: 0; left: -290px;
+      width: 290px; height: 100%;
+      background: rgba(10,10,10,0.97);
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      z-index: 500;
+      transition: left .4s cubic-bezier(.77,0,.175,1);
+      display: flex;
+      flex-direction: column;
+      padding: 0 0 30px;
+    }
+
+    .sidebar.open { left: 0; }
+
+    .sidebar-header {
+      padding: 28px 24px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-brand {
+      font-family: 'Anton', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .sidebar-close {
+      width: 34px; height: 34px;
+      background: var(--surface2);
+      border: none; border-radius: 8px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: .2s;
+    }
+    .sidebar-close:hover { background: #ef4444; }
+
+    /* User info di sidebar */
+    .sidebar-user {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      margin: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .sidebar-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #000;
+      font-family: 'Anton', sans-serif;
+      font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-info h4 { font-size: 14px; font-weight: 700; color: #fff; }
+    .sidebar-user-info p  { font-size: 11px; color: var(--muted); }
+
+    .sidebar-nav { flex: 1; padding: 8px 16px; }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: .2s;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+      background: rgba(244,180,0,0.1);
+      color: var(--gold);
+    }
+
+    .sidebar-nav a .nav-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: .2s;
+    }
+
+    .sidebar-nav a:hover .nav-icon,
+    .sidebar-nav a.active .nav-icon {
+      background: rgba(244,180,0,0.15);
+    }
+
+    .sidebar-nav a span { flex: 1; }
+    .sidebar-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .sidebar-footer {
+      padding: 0 16px;
+    }
+
+    .sidebar-logout {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      color: #ef4444;
+      background: rgba(239,68,68,0.08);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(239,68,68,0.15);
+      transition: .2s;
+      text-decoration: none;
+    }
+    .sidebar-logout:hover { background: rgba(239,68,68,0.18); }
+
+    /* Overlay sidebar */
+    .sidebar-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 499;
+      display: none;
+      backdrop-filter: blur(3px);
+    }
+    .sidebar-overlay.show { display: block; }
+
+    /* ══ TOPBAR ══ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: fadeDown .5s ease both;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+
+    .menu-toggle {
+      width: 42px; height: 42px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: .2s;
+      flex-shrink: 0;
+    }
+    .menu-toggle:hover { background: var(--gold); color: #000; }
+    .menu-toggle:hover svg { stroke: #000; }
+
+    .topbar-brand {
+      font-family: 'Anton', sans-serif;
+      font-size: 24px;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .topbar-sport-badge {
+      background: rgba(244,180,0,0.12);
+      border: 1px solid rgba(244,180,0,0.3);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    .topbar-icon-btn {
+      width: 40px; height: 40px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: .2s;
+      text-decoration: none;
+      color: var(--text);
+      position: relative;
+    }
+    .topbar-icon-btn:hover { background: var(--gold); border-color: var(--gold); }
+    .topbar-icon-btn:hover svg { stroke: #000; }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px; right: 7px;
+      width: 8px; height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      border: 2px solid var(--black);
+    }
+
+    .topbar-avatar {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: var(--gold);
+      color: #000;
+      font-family: 'Anton', sans-serif;
+      font-size: 17px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: .2s;
+      border: 2px solid transparent;
+    }
+    .topbar-avatar:hover { border-color: var(--gold); transform: scale(1.05); }
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative;
+      min-height: 58vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 50px 28px 60px;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=2000') center/cover no-repeat;
+      filter: brightness(0.22) saturate(0.8);
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .hero:hover .hero-bg { transform: scale(1.06); }
+
+    .hero-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg,
+        rgba(244,180,0,0.15) 0%,
+        transparent 50%,
+        rgba(0,0,0,0.6) 100%);
+    }
+
+    .hero-line {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      animation: fadeUp .7s .1s ease both;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(244,180,0,0.12);
+      border: 1px solid rgba(244,180,0,0.35);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulseDot 1.5s infinite;
+    }
+    @keyframes pulseDot {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.4; transform:scale(.7); }
+    }
+
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.0;
+      color: #fff;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+    }
+    .hero-title span { color: var(--gold); }
+
+    .hero-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 28px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .22s;
+      box-shadow: 0 6px 22px rgba(244,180,0,0.4);
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(244,180,0,0.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 12px;
+      padding: 13px 28px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .22s;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Stats kecil di hero */
+    .hero-stats {
+      position: absolute;
+      bottom: 30px; right: 28px;
+      z-index: 2;
+      display: flex;
+      gap: 20px;
+      animation: fadeUp .7s .3s ease both;
+    }
+
+    .hero-stat {
+      text-align: center;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 26px;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+
+    .hero-stat-label { font-size: 10px; color: #666; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ══ SECTION ══ */
+    .section { padding: 44px 24px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .section-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .section-title span { color: var(--gold); }
+    .section-link {
+      font-size: 12px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 5px;
+      transition: .2s;
+    }
+    .section-link:hover { gap: 8px; }
+
+    /* ══ MENU CARDS (4 fitur utama) ══ */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 20px;
+      cursor: pointer;
+      transition: .28s cubic-bezier(.34,1.2,.64,1);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      transition: .3s ease;
+      opacity: 0.07;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .menu-card:hover::before { transform: scale(2); opacity: .12; }
+
+    .menu-icon {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .menu-card h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .menu-card p {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .menu-arrow {
+      color: var(--muted);
+      transition: .2s;
+      margin-top: auto;
+    }
+    .menu-card:hover .menu-arrow { color: var(--gold); transform: translateX(4px); }
+
+    /* Warna per card */
+    .mc1 .menu-icon { background: rgba(244,180,0,0.12); }
+    .mc1::before    { background: var(--gold); }
+    .mc2 .menu-icon { background: rgba(59,130,246,0.12); }
+    .mc2::before    { background: #3b82f6; }
+    .mc3 .menu-icon { background: rgba(34,197,94,0.12); }
+    .mc3::before    { background: #22c55e; }
+    .mc4 .menu-icon { background: rgba(168,85,247,0.12); }
+    .mc4::before    { background: #a855f7; }
+
+    /* ══ LAPANGAN TERDEKAT (card horizontal) ══ */
+    .court-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .court-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: .25s;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .court-card:hover { border-color: var(--gold); transform: translateX(5px); background: var(--surface2); }
+
+    .court-img {
+      width: 72px; height: 72px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface2);
+    }
+
+    .court-info { flex: 1; }
+    .court-info h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .court-info p  { font-size: 12px; color: var(--muted); }
+
+    .court-status {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      margin-top: 6px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .open  { background: #22c55e; }
+    .full  { background: #f59e0b; }
+    .close { background: #ef4444; }
+
+    .court-rating {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .court-rating strong { color: var(--gold); font-size: 16px; display: block; }
+
+    /* ══ PARTNER CARDS ══ */
+    .partner-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .partner-scroll::-webkit-scrollbar { display: none; }
+
+    .partner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      min-width: 160px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: .25s;
+      text-align: center;
+    }
+    .partner-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+
+    .partner-av {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Anton', sans-serif;
+      font-size: 22px;
+      color: #000;
+      position: relative;
+    }
+
+    .partner-online {
+      position: absolute; bottom: 2px; right: 2px;
+      width: 12px; height: 12px;
+      background: #22c55e;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+    }
+
+    .partner-card h4 { font-size: 13px; font-weight: 700; color: #fff; }
+    .partner-card p  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .partner-level {
+      display: inline-block;
+      background: rgba(244,180,0,0.1);
+      border: 1px solid rgba(244,180,0,0.25);
+      color: var(--gold);
+      font-size: 10px; font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 8px;
+    }
+
+    /* ══ MODAL ══ */
+    .modal {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 600;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(6px);
+    }
+    .modal.show { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 36px;
+      max-width: 380px; width: 90%;
+      text-align: center;
+      animation: popUp .4s cubic-bezier(.34,1.56,.64,1) both;
+      position: relative;
+    }
+    @keyframes popUp {
+      from { transform:scale(.6); opacity:0; }
+      to   { transform:scale(1);  opacity:1; }
+    }
+
+    .modal-icon { font-size: 52px; margin-bottom: 16px; }
+    .modal-box h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 24px; color: #fff;
+      letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .modal-box p { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin-bottom: 24px; }
+
+    .modal-close {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .modal-close:hover { background: var(--gold-dark); }
+
+    /* ══ TOAST ══ */
+    .toast {
+      position: fixed;
+      bottom: 28px; right: 20px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-size: 13.5px; font-weight: 500;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+      transform: translateX(130%);
+      transition: .4s cubic-bezier(.34,1.2,.64,1);
+      z-index: 9998;
+      display: flex; align-items: center; gap: 10px;
+      max-width: 320px;
+    }
+    .toast.show { transform: translateX(0); }
+    .toast-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ══ ANIMASI ══ */
+    @keyframes fadeDown {
+      from { opacity:0; transform:translateY(-16px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .anim-1 { animation: fadeUp .5s .1s ease both; }
+    .anim-2 { animation: fadeUp .5s .2s ease both; }
+    .anim-3 { animation: fadeUp .5s .3s ease both; }
+    .anim-4 { animation: fadeUp .5s .4s ease both; }
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width: 900px) {
+      .menu-grid { grid-template-columns: repeat(2,1fr); }
+      .hero-stats { display: none; }
+    }
+    @media(max-width: 550px) {
+      .menu-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .menu-card { padding: 18px 14px; }
+      .hero { padding: 40px 18px 50px; }
+      .section { padding: 32px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">SPARRING</div>
+    <button class="sidebar-close" onclick="closeSidebar()">
+      <i data-feather="x" width="16" height="16"></i>
+    </button>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+    <div class="sidebar-user-info">
+      <h4 id="sidebarName">Yonatan Tampi</h4>
+      <p id="sidebarSport">🏸 Badminton · Manado</p>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="index.html" class="active">
+      <div class="nav-icon"><i data-feather="home" width="17" height="17"></i></div>
+      <span>Beranda</span>
+    </a>
+    <a href="profil.html">
+      <div class="nav-icon"><i data-feather="user" width="17" height="17"></i></div>
+      <span>Profil Saya</span>
+    </a>
+    <a href="tempat_lokasi.html">
+      <div class="nav-icon"><i data-feather="map-pin" width="17" height="17"></i></div>
+      <span>Booking Lapangan</span>
+    </a>
+    <a href="notifikasi.html">
+      <div class="nav-icon"><i data-feather="bell" width="17" height="17"></i></div>
+      <span>Notifikasi</span>
+      <div class="sidebar-badge">4</div>
+    </a>
+    <a href="chat_page.html">
+      <div class="nav-icon"><i data-feather="message-circle" width="17" height="17"></i></div>
+      <span>Chat</span>
+    </a>
+    <a href="kategori.html" onclick="return confirmLogout()">
+      <div class="nav-icon"><i data-feather="grid" width="17" height="17"></i></div>
+      <span>Ganti Olahraga</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="login.html" class="sidebar-logout">
+      <i data-feather="log-out" width="17" height="17"></i>
+      Keluar
+    </a>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="menu-toggle" onclick="openSidebar()">
+      <i data-feather="menu" width="18" height="18"></i>
+    </div>
+    <div class="topbar-brand">SPARRING</div>
+    <div class="topbar-sport-badge" id="topbarSport">🏸 Badminton</div>
+  </div>
+  <div class="topbar-right">
+    <a href="notifikasi.html" class="topbar-icon-btn">
+      <i data-feather="bell" width="18" height="18"></i>
+      <div class="notif-dot"></div>
+    </a>
+    <a href="chat_page.html" class="topbar-icon-btn">
+      <i data-feather="message-circle" width="18" height="18"></i>
+    </a>
+    <a href="profil.html" class="topbar-avatar" id="topbarAvatar">Y</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      SPARRING APP · SULAWESI UTARA
+    </div>
+    <h1 class="hero-title">
+      TEMUKAN<br>PARTNER<br><span>TERBAIKMU</span>
+    </h1>
+    <p class="hero-desc">
+      Cari lawan sparring, booking lapangan, dan bangun komunitas olahraga di sekitarmu dengan mudah.
+    </p>
+    <div class="hero-btns">
+      <a href="tempat_lokasi.html" class="btn-primary">
+        <i data-feather="map-pin" width="16" height="16"></i>
+        Booking Lapangan
+      </a>
+      <a href="sparing.html" class="btn-outline">
+        <i data-feather="users" width="16" height="16"></i>
+        Cari Partner
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">248</span>
+      <div class="hero-stat-label">Pemain Aktif</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">12</span>
+      <div class="hero-stat-label">Lapangan</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">4.8</span>
+      <div class="hero-stat-label">Rating App</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU UTAMA -->
+<section class="section anim-1">
+  <div class="section-header">
+    <div class="section-title">MENU <span>UTAMA</span></div>
+  </div>
+  <div class="menu-grid">
+
+    <a href="tempat_lokasi.html" class="menu-card mc1">
+      <div class="menu-icon">📍</div>
+      <div>
+        <h3>BOOKING TEMPAT</h3>
+        <p>Temukan dan booking lapangan terdekat di kotamu</p>
+      </div>
+      <div class="menu-arrow">
+        <i data-feather="arrow-right" width="18" height="18"></i>
+      </div>
+    </a>
+
+    <a href="sparing.html" class="menu-card mc2">
+      <div class="menu-icon">👥</div>
+      <div>
+        <h3>CARI PARTNER</h3>
+        <p>Temukan partner sparring sesuai level dan jadwalmu</p>
+      </div>
+      <div class="menu-arrow">
+        <i data-feather="arrow-right" width="18" height="18"></i>
+      </div>
+    </a>
+
+    <div class="menu-card mc3" onclick="openModal('komunitas')">
+      <div class="menu-icon">💬</div>
+      <div>
+        <h3>KOMUNITAS</h3>
+        <p>Gabung komunitas olahraga lokal di sekitarmu</p>
+      </div>
+      <div class="menu-arrow">
+        <i data-feather="arrow-right" width="18" height="18"></i>
+      </div>
+    </div>
+
+    <div class="menu-card mc4" onclick="openModal('tournament')">
+      <div class="menu-icon">🏆</div>
+      <div>
+        <h3>TURNAMEN</h3>
+        <p>Ikuti turnamen lokal dan buktikan kemampuanmu</p>
+      </div>
+      <div class="menu-arrow">
+        <i data-feather="arrow-right" width="18" height="18"></i>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LAPANGAN TERDEKAT -->
+<section class="section anim-2">
+  <div class="section-header">
+    <div class="section-title">LAPANGAN <span>TERDEKAT</span></div>
+    <a href="tempat_lokasi.html" class="section-link">
+      Lihat semua <i data-feather="chevron-right" width="14" height="14"></i>
+    </a>
+  </div>
+  <div class="court-list">
+
+    <a href="booking_lapangan.html" class="court-card">
+      <img class="court-img" src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=200" alt="GOR Pemkot">
+      <div class="court-info">
+        <h4>GOR Pemkot Bitung</h4>
+        <p>📍 Bitung, Sulawesi Utara</p>
+        <div class="court-status">
+          <div class="dot open"></div>
+          <span style="color:#22c55e">Buka</span>
+          <span style="color:#555">· Lapangan A & B tersedia</span>
+        </div>
+      </div>
+      <div class="court-rating">
+        <strong>4.1</strong>
+        ⭐ · 12rb
+      </div>
+    </a>
+
+    <a href="booking_lapangan.html" class="court-card">
+      <img class="court-img" src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?q=80&w=200" alt="JLE Sports">
+      <div class="court-info">
+        <h4>JLE'S Sports Center</h4>
+        <p>📍 Bitung, Sulawesi Utara</p>
+        <div class="court-status">
+          <div class="dot full"></div>
+          <span style="color:#f59e0b">Sedang Disewa</span>
+        </div>
+      </div>
+      <div class="court-rating">
+        <strong>3.8</strong>
+        ⭐ · 8rb
+      </div>
+    </a>
+
+    <a href="booking_lapangan.html" class="court-card">
+      <img class="court-img" src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?q=80&w=200" alt="Bitung Sport">
+      <div class="court-info">
+        <h4>Bitung Sport Hall</h4>
+        <p>📍 Bitung, Sulawesi Utara</p>
+        <div class="court-status">
+          <div class="dot open"></div>
+          <span style="color:#22c55e">Buka</span>
+          <span style="color:#555">· Lapangan C tersedia</span>
+        </div>
+      </div>
+      <div class="court-rating">
+        <strong>4.0</strong>
+        ⭐ · 6rb
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- PARTNER ONLINE -->
+<section class="section anim-3" id="partner">
+  <div class="section-header">
+    <div class="section-title">PARTNER <span>ONLINE</span></div>
+    <a href="sparing.html" class="section-link" onclick="showToast('Fitur segera hadir! 🚀','#f4b400'); return false;">
+      Lihat semua <i data-feather="chevron-right" width="14" height="14"></i>
+    </a>
+  </div>
+  <div class="partner-scroll">
+
+    <div class="partner-card" onclick="goChat('REZA','R')">
+      <div class="partner-av" style="background:#e74c3c">R
+        <div class="partner-online"></div>
+      </div>
+      <h4>REZA</h4>
+      <p>JLE'S Sports · Single</p>
+      <div class="partner-level">Intermediate</div>
+    </div>
+
+    <div class="partner-card" onclick="goChat('JEREMY','J')">
+      <div class="partner-av" style="background:#8e44ad">J
+        <div class="partner-online"></div>
+      </div>
+      <h4>JEREMY</h4>
+      <p>GOR Pemkot · Double</p>
+      <div class="partner-level">Advanced</div>
+    </div>
+
+    <div class="partner-card" onclick="goChat('ANDI','A')">
+      <div class="partner-av" style="background:#2980b9">A</div>
+      <h4>ANDI</h4>
+      <p>Bitung Sport · Single</p>
+      <div class="partner-level">Pemula</div>
+    </div>
+
+    <div class="partner-card" onclick="goChat('SINTA','S')">
+      <div class="partner-av" style="background:#27ae60">S
+        <div class="partner-online"></div>
+      </div>
+      <h4>SINTA</h4>
+      <p>GOR Tomohon · Double</p>
+      <div class="partner-level">Intermediate</div>
+    </div>
+
+    <div class="partner-card" onclick="goChat('DANI','D')">
+      <div class="partner-av" style="background:#e67e22">D</div>
+      <h4>DANI</h4>
+      <p>JLE'S Sports · Single</p>
+      <div class="partner-level">Advanced</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon" id="modalIcon">🚀</div>
+    <h2 id="modalTitle">SEGERA HADIR</h2>
+    <p id="modalDesc">Fitur ini sedang dalam pengembangan. Nantikan update berikutnya!</p>
+    <button class="modal-close" onclick="closeModal()">Oke, Mengerti!</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-dot" id="toastDot" style="background:#f4b400"></div>
+  <span id="toastMsg">Pesan</span>
+</div>
+
+<script>
+  feather.replace();
+
+  // ── Baca sport dari session ──
+  const sport = sessionStorage.getItem('sparring_sport') || 'Badminton';
+  const sportIcon = { Futsal:'⚽', Basket:'🏀', Badminton:'🏸', Tenis:'🎾' };
+  const icon = sportIcon[sport] || '🏸';
+
+  document.getElementById('topbarSport').innerText    = icon + ' ' + sport;
+  document.getElementById('sidebarSport').innerText   = icon + ' ' + sport + ' · Manado';
+
+  // ── Sidebar ──
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').classList.add('show');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('show');
+  }
+
+  // ── Modal ──
+  const modalData = {
+    komunitas: {
+      icon: '💬',
+      title: 'KOMUNITAS',
+      desc: 'Forum komunitas olahraga lokal segera hadir! Kamu bisa berdiskusi, berbagi tips, dan mengatur sesi bermain bersama.'
+    },
+    tournament: {
+      icon: '🏆',
+      title: 'TURNAMEN',
+      desc: 'Fitur turnamen lokal sedang disiapkan. Segera daftarkan timmu dan buktikan siapa yang terbaik di kotamu!'
+    }
+  };
+
+  function openModal(type) {
+    const d = modalData[type] || { icon:'🚀', title:'SEGERA HADIR', desc:'Fitur ini sedang dalam pengembangan.' };
+    document.getElementById('modalIcon').innerText    = d.icon;
+    document.getElementById('modalTitle').innerText   = d.title;
+    document.getElementById('modalDesc').innerText    = d.desc;
+    document.getElementById('modal').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+  }
+
+  // ── Toast ──
+  function showToast(msg, color = '#22c55e') {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').innerText = msg;
+    document.getElementById('toastDot').style.background = color;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ── Go to chat ──
+  function goChat(name, initial) {
+    const params = new URLSearchParams({ name, initial, info: sport + ' · Manado' });
+    window.location.href = 'chat_page.html?' + params.toString();
+  }
+
+  function confirmLogout() {
+    return confirm('Ganti kategori olahraga?');
+  }
+
+  // ── Custom cursor ──
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 5 + 'px';
+    cursor.style.top  = e.clientY - 5 + 'px';
+  });
+
+  document.querySelectorAll('a, button, .menu-card, .court-card, .partner-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+    el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+  });
+</script>
+</body>
+</html>

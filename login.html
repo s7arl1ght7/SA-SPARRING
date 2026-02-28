@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Sparring</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: #0a0a0a;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* ── SISI KIRI – visual hero ── */
+.left-panel {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.left-panel .bg-img {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=1200') center/cover no-repeat;
+  filter: brightness(0.35);
+  transform: scale(1.05);
+  transition: transform 8s ease;
+}
+
+.left-panel:hover .bg-img { transform: scale(1.08); }
+
+.left-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(244,180,0,0.18) 0%, rgba(0,0,0,0) 60%),
+              linear-gradient(to right, rgba(0,0,0,0) 70%, #0a0a0a 100%);
+}
+
+.left-content {
+  position: relative;
+  z-index: 2;
+  padding: 50px;
+  max-width: 480px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.brand-icon {
+  width: 54px; height: 54px;
+  background: #f4b400;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 8px 25px rgba(244,180,0,0.4);
+}
+
+.brand-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 34px;
+  color: #fff;
+  letter-spacing: 3px;
+}
+
+.hero-headline {
+  font-family: 'Anton', sans-serif;
+  font-size: 56px;
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.hero-headline span { color: #f4b400; }
+
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  max-width: 360px;
+  margin-bottom: 40px;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+}
+
+.feature-icon {
+  width: 34px; height: 34px;
+  background: rgba(244,180,0,0.15);
+  border: 1px solid rgba(244,180,0,0.3);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ── SISI KANAN – form ── */
+.right-panel {
+  width: 480px;
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 45px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Aksen garis kiri */
+.right-panel::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 15%; bottom: 15%;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, #f4b400, transparent);
+}
+
+.form-header {
+  width: 100%;
+  margin-bottom: 34px;
+}
+
+.form-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 32px;
+  color: #fff;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.form-sub {
+  font-size: 13.5px;
+  color: #666;
+}
+
+/* Toggle Login / Register */
+.toggle-tabs {
+  display: flex;
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 4px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 9px;
+  transition: .25s;
+  color: #666;
+  border: none;
+  background: none;
+}
+
+.tab.active {
+  background: #f4b400;
+  color: #000;
+  box-shadow: 0 4px 12px rgba(244,180,0,0.35);
+}
+
+/* Form */
+.form-body { width: 100%; }
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 7px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 16px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.field input {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1.5px solid #2a2a2a;
+  border-radius: 11px;
+  padding: 12px 14px 12px 42px;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
+}
+
+.field input::placeholder { color: #444; }
+
+.field input:focus {
+  border-color: #f4b400;
+  background: #1f1f1f;
+  box-shadow: 0 0 0 3px rgba(244,180,0,0.08);
+}
+
+.field input.error { border-color: #ef4444; }
+
+.err-msg {
+  font-size: 11.5px;
+  color: #ef4444;
+  margin-top: 5px;
+  display: none;
+}
+
+.err-msg.show { display: block; }
+
+/* Toggle password */
+.toggle-pass {
+  position: absolute;
+  right: 13px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.45;
+  transition: .2s;
+}
+.toggle-pass:hover { opacity: .85; }
+
+/* Submit */
+.submit-btn {
+  width: 100%;
+  background: #f4b400;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(244,180,0,0.35);
+  letter-spacing: 0.5px;
+}
+
+.submit-btn:hover { background: #e0a800; transform: translateY(-1px); box-shadow: 0 10px 28px rgba(244,180,0,0.45); }
+.submit-btn:active { transform: translateY(1px); }
+
+.submit-btn .btn-loading {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: #e0a800;
+  align-items: center;
+  justify-content: center;
+}
+
+.submit-btn .btn-loading.show { display: flex; }
+
+.spinner {
+  width: 20px; height: 20px;
+  border: 3px solid rgba(0,0,0,0.2);
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.divider {
+  text-align: center;
+  color: #444;
+  font-size: 12px;
+  margin: 18px 0;
+  position: relative;
+}
+.divider::before, .divider::after {
+  content: '';
+  position: absolute;
+  top: 50%; width: 40%; height: 1px;
+  background: #2a2a2a;
+}
+.divider::before { left: 0; }
+.divider::after  { right: 0; }
+
+/* Google btn */
+.google-btn {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1.5px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 12px;
+  color: #ccc;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: .2s;
+}
+.google-btn:hover { background: #222; border-color: #3a3a3a; color: #fff; }
+
+/* Bagian register tambahan */
+.register-extra { display: none; }
+.register-extra.show { display: block; }
+
+/* Success overlay */
+.success-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn .3s ease;
+}
+.success-overlay.show { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+
+.success-box {
+  background: #111;
+  border: 2px solid #f4b400;
+  border-radius: 24px;
+  padding: 50px 45px;
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+  animation: popUp .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+@keyframes popUp {
+  from { transform: scale(0.7); opacity:0; }
+  to   { transform: scale(1);   opacity:1; }
+}
+
+.success-icon {
+  font-size: 60px;
+  margin-bottom: 18px;
+  animation: bounce .6s .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+@keyframes bounce {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.success-box h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.success-box p {
+  font-size: 14px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.success-name {
+  color: #f4b400;
+  font-weight: 700;
+}
+
+.redirect-bar {
+  background: #1a1a1a;
+  border-radius: 8px;
+  height: 6px;
+  width: 100%;
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.redirect-fill {
+  height: 100%;
+  background: #f4b400;
+  width: 0%;
+  transition: width 2.5s linear;
+  border-radius: 8px;
+}
+
+.redirect-text {
+  font-size: 12px;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .left-panel { display: none; }
+  .right-panel { width: 100%; padding: 40px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- KIRI -->
+<div class="left-panel">
+  <div class="bg-img"></div>
+  <div class="left-overlay"></div>
+  <div class="left-content">
+    <div class="brand">
+      <div class="brand-icon">🏸</div>
+      <div class="brand-name">SPARRING</div>
+    </div>
+
+    <div class="hero-headline">
+      CARI<br>PARTNER<br><span>BADMINTON</span>
+    </div>
+
+    <p class="hero-sub">
+      Temukan partner sparring terbaik di sekitarmu. Booking lapangan, cari lawan, dan bermain bersama dengan mudah.
+    </p>
+
+    <div class="features">
+      <div class="feature-item">
+        <div class="feature-icon">📍</div>
+        <span>Temukan lapangan terdekat di kotamu</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👥</div>
+        <span>Cari partner bermain sesuai level</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <span>Booking lapangan cepat & mudah</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💬</div>
+        <span>Chat langsung dengan partner barumu</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KANAN – Form -->
+<div class="right-panel">
+
+  <div class="form-header">
+    <div class="form-title" id="formTitle">SELAMAT DATANG</div>
+    <div class="form-sub" id="formSub">Masuk ke akun Sparring kamu</div>
+  </div>
+
+  <!-- Tab toggle -->
+  <div class="toggle-tabs">
+    <button class="tab active" id="tabLogin" onclick="switchTab('login')">Masuk</button>
+    <button class="tab" id="tabRegister" onclick="switchTab('register')">Daftar</button>
+  </div>
+
+  <!-- FORM LOGIN -->
+  <div class="form-body" id="formLogin">
+
+    <div class="field">
+      <label>Email / Username</label>
+      <div class="input-wrap">
+        <span class="input-icon">📧</span>
+        <input type="text" id="loginUser" placeholder="Masukkan email atau username">
+      </div>
+      <div class="err-msg" id="errLoginUser">Username / email wajib diisi</div>
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔒</span>
+        <input type="password" id="loginPass" placeholder="Masukkan password">
+        <button class="toggle-pass" onclick="togglePw('loginPass', this)" tabindex="-1">👁️</button>
+      </div>
+      <div class="err-msg" id="errLoginPass">Password wajib diisi</div>
+    </div>
+
+    <button class="submit-btn" id="btnLogin" onclick="doLogin()">
+      Masuk Sekarang
+      <div class="btn-loading" id="loadLogin"><div class="spinner"></div></div>
+    </button>
+
+    <div class="divider">atau</div>
+
+    <button class="google-btn" onclick="doSocial()">
+      <span>🌐</span> Masuk dengan Google
+    </button>
+
+  </div>
+
+  <!-- FORM REGISTER -->
+  <div class="form-body" id="formRegister" style="display:none;">
+
+    <div class="field">
+      <label>Nama Lengkap</label>
+      <div class="input-wrap">
+        <span class="input-icon">👤</span>
+        <input type="text" id="regName" placeholder="Nama kamu">
+      </div>
+      <div class="err-msg" id="errRegName">Nama wajib diisi</div>
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <div class="input-wrap">
+        <span class="input-icon">📧</span>
+        <input type="email" id="regEmail" placeholder="email@contoh.com">
+      </div>
+      <div class="err-msg" id="errRegEmail">Email tidak valid</div>
+    </div>
+
+    <div class="field">
+      <label>Username</label>
+      <div class="input-wrap">
+        <span class="input-icon">🏷️</span>
+        <input type="text" id="regUser" placeholder="Username unik kamu">
+      </div>
+      <div class="err-msg" id="errRegUser">Username wajib diisi (min. 3 karakter)</div>
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔒</span>
+        <input type="password" id="regPass" placeholder="Min. 6 karakter">
+        <button class="toggle-pass" onclick="togglePw('regPass', this)" tabindex="-1">👁️</button>
+      </div>
+      <div class="err-msg" id="errRegPass">Password min. 6 karakter</div>
+    </div>
+
+    <div class="field">
+      <label>Konfirmasi Password</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔑</span>
+        <input type="password" id="regConfirm" placeholder="Ulangi password">
+        <button class="toggle-pass" onclick="togglePw('regConfirm', this)" tabindex="-1">👁️</button>
+      </div>
+      <div class="err-msg" id="errRegConfirm">Password tidak cocok</div>
+    </div>
+
+    <button class="submit-btn" id="btnRegister" onclick="doRegister()">
+      Buat Akun
+      <div class="btn-loading" id="loadRegister"><div class="spinner"></div></div>
+    </button>
+
+    <div class="divider">atau</div>
+
+    <button class="google-btn" onclick="doSocial()">
+      <span>🌐</span> Daftar dengan Google
+    </button>
+
+  </div>
+
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon" id="successIcon">🎉</div>
+    <h2 id="successTitle">BERHASIL!</h2>
+    <p id="successMsg">Selamat datang di <strong>Sparring</strong>! Kamu akan diarahkan ke halaman utama...</p>
+    <div class="redirect-bar">
+      <div class="redirect-fill" id="redirectFill"></div>
+    </div>
+    <div class="redirect-text" id="redirectText">Mengalihkan dalam 3 detik...</div>
+  </div>
+</div>
+
+<script>
+// ── Simpan user di sessionStorage (tanpa DB) ──
+let users = JSON.parse(sessionStorage.getItem('sparring_users') || '[]');
+
+// ── Switch tab ──
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+  document.getElementById('formLogin').style.display    = isLogin ? 'block' : 'none';
+  document.getElementById('formRegister').style.display = isLogin ? 'none'  : 'block';
+  document.getElementById('formTitle').innerText = isLogin ? 'SELAMAT DATANG' : 'BUAT AKUN';
+  document.getElementById('formSub').innerText   = isLogin ? 'Masuk ke akun Sparring kamu' : 'Daftar dan mulai sparring sekarang';
+
+  clearErrors();
+}
+
+// ── Toggle password visibility ──
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.innerText = show ? '🙈' : '👁️';
+}
+
+// ── Clear semua error ──
+function clearErrors() {
+  document.querySelectorAll('.err-msg').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('input').forEach(e => e.classList.remove('error'));
+}
+
+function showErr(id, inputId) {
+  document.getElementById(id).classList.add('show');
+  if (inputId) document.getElementById(inputId).classList.add('error');
+  return false;
+}
+
+// ── LOGIN ──
+function doLogin() {
+  clearErrors();
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+
+  let valid = true;
+  if (!user) valid = showErr('errLoginUser', 'loginUser');
+  if (!pass) valid = showErr('errLoginPass', 'loginPass');
+  if (!valid) return;
+
+  // Loading
+  setLoading('loadLogin', true);
+
+  setTimeout(() => {
+    setLoading('loadLogin', false);
+
+    // Cek user terdaftar atau langsung masuk (no DB mode)
+    const found = users.find(u => (u.username === user || u.email === user) && u.password === pass);
+    const displayName = found ? found.name : user;
+
+    showSuccess(displayName, false);
+  }, 1500);
+}
+
+// ── REGISTER ──
+function doRegister() {
+  clearErrors();
+
+  const name    = document.getElementById('regName').value.trim();
+  const email   = document.getElementById('regEmail').value.trim();
+  const uname   = document.getElementById('regUser').value.trim();
+  const pass    = document.getElementById('regPass').value.trim();
+  const confirm = document.getElementById('regConfirm').value.trim();
+
+  let valid = true;
+  if (!name)                   valid = showErr('errRegName',    'regName')    && false;
+  if (!email || !email.includes('@')) valid = showErr('errRegEmail', 'regEmail') && false;
+  if (uname.length < 3)        valid = showErr('errRegUser',   'regUser')    && false;
+  if (pass.length < 6)         valid = showErr('errRegPass',   'regPass')    && false;
+  if (pass !== confirm)        valid = showErr('errRegConfirm','regConfirm') && false;
+
+  if (!valid) return;
+
+  setLoading('loadRegister', true);
+
+  setTimeout(() => {
+    setLoading('loadRegister', false);
+
+    // Simpan user baru ke sessionStorage
+    users.push({ name, email, username: uname, password: pass });
+    sessionStorage.setItem('sparring_users', JSON.stringify(users));
+
+    showSuccess(name, true);
+  }, 1800);
+}
+
+// ── Social login (simulasi) ──
+function doSocial() {
+  showSuccess('Pengguna Google', false);
+}
+
+// ── Loading state ──
+function setLoading(id, show) {
+  document.getElementById(id).classList.toggle('show', show);
+  document.getElementById(id).closest('.submit-btn').style.pointerEvents = show ? 'none' : '';
+}
+
+// ── Tampilkan success + redirect ──
+function showSuccess(name, isRegister) {
+  const overlay = document.getElementById('successOverlay');
+  document.getElementById('successIcon').innerText  = isRegister ? '🎉' : '👋';
+  document.getElementById('successTitle').innerText = isRegister ? 'AKUN DIBUAT!' : 'BERHASIL MASUK!';
+  document.getElementById('successMsg').innerHTML   = isRegister
+    ? `Selamat <span class="success-name">${name}</span>! Akun kamu sudah siap. Mengarahkan ke halaman utama...`
+    : `Hei, <span class="success-name">${name}</span>! Selamat datang kembali di Sparring 🏸`;
+
+  overlay.classList.add('show');
+
+  // Bar progress
+  setTimeout(() => {
+    document.getElementById('redirectFill').style.width = '100%';
+  }, 100);
+
+  // Countdown
+  let sec = 3;
+  const interval = setInterval(() => {
+    sec--;
+    document.getElementById('redirectText').innerText = `Mengalihkan dalam ${sec} detik...`;
+    if (sec <= 0) {
+      clearInterval(interval);
+      // Redirect ke halaman utama / booking
+      window.location.href = 'index.html';
+    }
+  }, 1000);
+}
+
+// Enter key submit
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const loginVisible = document.getElementById('formLogin').style.display !== 'none';
+  loginVisible ? doLogin() : doRegister();
+});
+</script>
+
+</body>
+</html>
